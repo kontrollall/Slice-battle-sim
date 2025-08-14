@@ -1,0 +1,43 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/bloodball/-back-ups-for-libs/main/wizard"))()
+local Window = Library:NewWindow("Script")
+local Tab = Window:NewSection("Credits: TGMANKASKE")
+
+Tab:CreateToggle("Instant Win", function(no)
+	_G.Getsd = no
+	while _G.Getsd == true do
+		wait()
+
+print('USE IN FIRST NPC TO FIGHT, OR CHANGE THE NAME " Stick " FOR OTHER NPC')
+
+		local args = {
+			9999999999999999,
+			"Stick"
+		}
+		game:GetService("ReplicatedStorage"):WaitForChild("Engine"):WaitForChild("RemotesEvents"):WaitForChild("FightEvent"):FireServer(unpack(args))
+
+
+end
+end)
+
+Tab:CreateToggle("Auto Train", function(no)
+	_G.Gets = no
+	while _G.Gets == true do
+		wait()
+
+game:GetService("ReplicatedStorage"):WaitForChild("Engine"):WaitForChild("RemotesEvents"):WaitForChild("TrainEvent"):FireServer()
+
+game:GetService("ReplicatedStorage"):WaitForChild("Engine"):WaitForChild("RemotesEvents"):WaitForChild("TrainEvent"):FireServer()
+
+game:GetService("ReplicatedStorage"):WaitForChild("Engine"):WaitForChild("RemotesEvents"):WaitForChild("TrainEvent"):FireServer()
+
+end
+end)
+
+Tab:CreateButton("Equip BEST Aura", function()
+
+local args = {
+	"Purple Burst"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("AuraEvent"):FireServer(unpack(args))
+
+end)
